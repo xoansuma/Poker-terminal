@@ -1,3 +1,6 @@
+package src;
+
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -107,7 +110,6 @@ public class Juego {
             jugadores.get(posicionActual).Activar();;
             jugadores.get(posicionActual).limpiarMano();;
         }
-        moveButton();
     }
 
     private void mostrarMesa(){

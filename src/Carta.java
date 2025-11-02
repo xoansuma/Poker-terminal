@@ -1,3 +1,7 @@
+package src;
+
+import java.util.Objects;
+
 public class Carta {
     public enum Palo {
         DIAMANTE("♦"), CORAZON("♥"), TREBOL("♣"), ESPADA("♠");
@@ -54,6 +58,19 @@ public class Carta {
     // Opcional: versión más descriptiva
     public String toStringDescriptivo() {
         return getValorComoString() + " de " + palo;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Carta carta = (Carta) obj;
+        return valor == carta.valor && palo == carta.palo;
+    }
+    
+    @Override
+    public int hashCode() {
+        return Objects.hash(palo, valor);
     }
     
     // Getters

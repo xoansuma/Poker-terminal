@@ -1,3 +1,6 @@
+package src;
+
+
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -175,16 +178,20 @@ public class EvaluadorMano {
     }
     
     private static ResultadoMano esEscalera(List<Carta> mano) {
-        Set<Integer> valoresUnicos = mano.stream()
-            .map(Carta::getValor)
-            .collect(Collectors.toSet());
+        // Crear un set que incluya ambos valores para el As (1 y 14)
+        Set<Integer> valoresUnicos = new HashSet<>();
+        for (Carta carta : mano) {
+            valoresUnicos.add(carta.getValor());
+            if (carta.getValor() == 1) {
+                valoresUnicos.add(14); // Añadir As como 14 también
+            }
+        }
         
-        // Escalera normal
+        // Escalera normal (10-J-Q-K-A)
         for (int valor = 14; valor >= 5; valor--) {
             boolean escalera = true;
             for (int i = 0; i < 5; i++) {
                 int valorNecesario = valor - i;
-                if (valorNecesario == 1) valorNecesario = 14; // As como 14
                 if (!valoresUnicos.contains(valorNecesario)) {
                     escalera = false;
                     break;

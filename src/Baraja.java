@@ -1,3 +1,6 @@
+package src;
+
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -11,7 +14,6 @@ public class Baraja {
     
     public void inicializarBaraja() {
         cartas.clear();
-        
         for (Carta.Palo palo : Carta.Palo.values()) {
             for (int valor = 1; valor <= 13; valor++) {
                 cartas.add(new Carta(palo, valor));
@@ -23,6 +25,8 @@ public class Baraja {
         return cartas;
     }
     
+    
+
     public void barajar() {
         java.util.Collections.shuffle(cartas);
     }

@@ -1,3 +1,6 @@
+package src;
+
+
 public class Dealer {
     private Baraja baraja;
 
