@@ -1,0 +1,14 @@
+# 🃏 Poker Java
+
+Un juego de Poker Texas Hold'em implementado en Java.
+
+## Características
+- Gestión completa de baraja y reparto
+- Sistema de apuestas y turnos
+- Evaluador de manos de poker
+- Interfaz por consola
+
+## Cómo ejecutar
+```bash
+javac *.java
+java Main
